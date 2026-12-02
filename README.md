@@ -114,3 +114,11 @@ env kills spawned child-Python MCP manuals, silently zeroing the catalog). Both 
 Local re-measure is blocked until billing is enabled on the API key in `~/.rig/secrets/litellm-gemini.env`:
 Google currently serves it on the free tier, so the large retrieval prompts return 429. Token figures in the
 table above are upstream's single runs, not ours.
+
+What we could measure without a model call, on our own catalog of 8 UTCP manuals / 113 tools: tool names alone cost
+4,212 bytes, every tool declaration costs 83,380 bytes (~21K estimated tokens at chars/4), and a retrieved set of six
+costs 7-16KB depending on which tools match - so retrieval puts roughly 5-19% of the static payload in front of the
+model. Manual-vocabulary queries rank correctly under the pinned `tag_and_description_word_match` strategy; natural
+English can miss, because it scores raw word overlap with no stopword list, no length normalisation and no tags from
+these servers. In practice: `list` (cheap), then `info` on the two or three tools you actually want, then one program
+that calls them. Adding manuals is nearly free - all eight boot inside the same ~31s window the single manual took.
