@@ -92,3 +92,25 @@ python bench/summarize.py bench/runs/tools_<tag>.csv
 - [Introducing file slicing controls in the Gemini API](https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/)
 - [Cloudflare, "Code Mode"](https://blog.cloudflare.com/code-mode/)
 - [Anthropic, "Code execution with MCP"](https://www.anthropic.com/research/code-execution-with-mcp)
+
+## Install on the RIG estate (Rodgers Intelligence Group)
+
+Forked 2026-12-02 to `mrodgersjs-web/gemini-tool-retrieval-demo` (parent `PromtEngineer/gemini-tool-retrieval-demo`),
+pinned at `61cf13d1a226842454b9ffe662c3e6b2f4a126df`. Vendored at `~/Developer/vendor/gemini-tool-retrieval-demo`
+(`origin` = RIG fork, `upstream` = PromtEngineer).
+
+Used as the reference implementation behind the estate's code-mode + tool-retrieval invariant
+(`~/.rig/agent-doctrine/CODE_MODE_GEMINI_INVARIANT.md`). Agent surfaces installed from it:
+
+- `/toolretrieval` - Aside command and AgentsRoom skill (`skill-library/toolretrieval`, mirrored to `~/.claude/skills/`).
+- `/codemode` - the sibling command for the vendored `code-mode` repo (`mrodgersjs-web/code-mode` @ `e5fdc31`).
+- Gate: `~/.rig/bin/rig-code-mode-preflight`, plus `--aside` to require the browser agent's own wiring.
+
+The launcher `~/.local/bin/utcp` must keep two guards or the gate goes red: `cd "$HOME"` (a `.utcp_config.json`
+in the spawn cwd otherwise hijacks the tool catalog) and scrubbing inherited `PYTHON*` (Aside/Homebrew's Python
+env kills spawned child-Python MCP manuals, silently zeroing the catalog). Both traps were found the hard way on
+2026-12-02.
+
+Local re-measure is blocked until billing is enabled on the API key in `~/.rig/secrets/litellm-gemini.env`:
+Google currently serves it on the free tier, so the large retrieval prompts return 429. Token figures in the
+table above are upstream's single runs, not ours.
