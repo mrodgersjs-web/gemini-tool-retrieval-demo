@@ -122,4 +122,6 @@ in front of the model. Manual-vocabulary queries rank correctly under the pinned
 English can miss, because it scores raw word overlap with no stopword list, no length normalisation and no tags from
 these servers. In practice: `list` (cheap), then `info` on the two or three tools you actually want, then one program
 that calls them. Servers that require the strict MCP 2 handshake must be wrapped (`mcp2-bridge -- <server>`) or the
-legacy initialize gets rejected with error -32022 and the manual silently contributes zero tools. Adding manuals is nearly free - all eight boot inside the same ~31s window the single manual took.
+legacy initialize gets rejected with error -32022 and the manual silently contributes zero tools. Wrap only those:
+the bridge refuses legacy-protocol servers by design, so a server negotiating `2024-11-05` belongs unwrapped, and
+throwaway stderr makes that refusal look like silence. Adding manuals is nearly free - all nine boot inside the same ~31s window the single manual took.
